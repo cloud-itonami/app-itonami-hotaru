@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hotaru-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHotaru",
+  "ontologySha256": "6578554e176e2a312a0195377401f3802cd2d52146ff9c33b4d26bcf2f6f4b86",
+  "ontologyMetadataSha256": "ca6ae3e42ff5f4347f147c4990e2888d63380e62abdee105c925798f494e86d6",
+  "sdkTreeSha256": "8320d1b4e6c2197f3b0d9f1e3c803c64514643b95811d7deac981d7ba2fb86f3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a765fcd6c176340655150f03c2e78eef138382d4818809922f7390e5bdb0a5a5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1d35d439088e1d68d19ab61a356b456ca50e2534dee0af3ab44c0fe2cdda0af2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3147eca8bc0db0e3d95d14ec48e7dfd9bc6d668a8a57cd30bafe14c2dab96c3c"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHotaruReview.ts",
+      "sha256": "602b927dac855c38863bf4e15d02f76a3c30b5acb8e10ceb96b69b1a53b20f6d"
+    },
+    {
+      "path": "sdk/ontology/actions/flagWaferNotEpiReady.ts",
+      "sha256": "af115b99e1535ad68ef4a3647edb445105c47ff1dd0b28f4ad016fbd3a063793"
+    },
+    {
+      "path": "sdk/ontology/actions/publishKnowledgeRecord.ts",
+      "sha256": "cfa099db329d7c004dc9d18b4479a335fad3a5676bd95c005d744b007a774663"
+    },
+    {
+      "path": "sdk/ontology/actions/renewSafetyAttestation.ts",
+      "sha256": "711a02c20a89e5f7857ad6f1e0b110f72252ba76abdec95e284f58f497bcc042"
+    },
+    {
+      "path": "sdk/ontology/actions/validateCrystalGrowthDesign.ts",
+      "sha256": "acff7b983cd10bcda38e712c217735d1d503c11eafcd326c530bbe73da01baaf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "fcce8fc2bb3ba3c42d1959999a6377ffdefb38e9073e0c78a20e45c949b6b946"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7f68b59668912fb4c33bcaf029f6dd94b836305146bb7ec2b8b6ae4eff8edfad"
+    },
+    {
+      "path": "sdk/ontology/objects/CrystalGrowthDesign.ts",
+      "sha256": "e658545b8f21c2d0479c0a2cb829fa6f8b796e713f549feb1d4c1b7aa7a726f1"
+    },
+    {
+      "path": "sdk/ontology/objects/PrecursorSafetyAttestation.ts",
+      "sha256": "b5b94f8862a14f3a80c692944c64c215350db072ae83ae3cc9e45a1c1af8aac2"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessKnowledgeRecord.ts",
+      "sha256": "fa8b405d064f0ca4b80bde066190f09723a309b5cfd89599735b526875fa81dd"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenHotaruReview.ts",
+      "sha256": "d1c48c44ae59f091d3a754a5c07edd8f351fdb9a562c0797f520723207eb0ebf"
+    },
+    {
+      "path": "sdk/ontology/objects/SubstrateProcessStage.ts",
+      "sha256": "1a4dd932f31ea382ad104ad71bccb2ea97584f4e6ca97e5f7995f24b846d398f"
+    },
+    {
+      "path": "sdk/ontology/objects/WaferSpecification.ts",
+      "sha256": "dd8c36742511b098323059a9650d4873b66e2193712ad17eff1e5f61788e862f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
