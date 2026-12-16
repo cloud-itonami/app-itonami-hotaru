@@ -17,31 +17,45 @@ import type {
 
 export namespace WaferSpecification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'createdTimestamp'
     | 'crystalOrientation'
     | 'egressPermitted'
     | 'entityId'
-    | 'epiReadyGrade'
+    | 'epiReadySurface'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEpiReady'
-    | 'lotQuantity'
-    | 'surfaceFinishRaNm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specificationDigest'
     | 'updatedAt'
     | 'validationDigest'
     | 'waferDiameterMm';
 
   export interface Links {
-    readonly design: $SingleLinkAccessor<CrystalGrowthDesign>;
+    readonly parentDesign: CrystalGrowthDesign.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedTimestamp'
+     */
+    readonly createdTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +77,9 @@ export namespace WaferSpecification {
     /**
      *   property status: active
      *
-     *   display name: 'EpiReadyGrade'
+     *   display name: 'EpiReadySurface'
      */
-    readonly epiReadyGrade: $PropType['string'] | undefined;
+    readonly epiReadySurface: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +95,21 @@ export namespace WaferSpecification {
     /**
      *   property status: active
      *
-     *   display name: 'IsEpiReady'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEpiReady: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lotQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceFinishRaNm'
+     *   display name: 'SpecificationDigest'
      */
-    readonly surfaceFinishRaNm: $PropType['double'] | undefined;
+    readonly specificationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,7 +127,7 @@ export namespace WaferSpecification {
      *
      *   display name: 'WaferDiameterMm'
      */
-    readonly waferDiameterMm: $PropType['integer'] | undefined;
+    readonly waferDiameterMm: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
     strictProps: WaferSpecification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WaferSpecification';
-    description: 'A specification artifact for an InP wafer lot including orientation, diameter, surface finish, and epitaxial readiness criteria.';
+    description: 'Specification record for an InP wafer including dimensions, orientation, and epi-readiness criteria.';
     displayName: 'Wafer Specification';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      design: $ObjectMetadata.Link<CrystalGrowthDesign, false>;
+      parentDesign: $ObjectMetadata.Link<CrystalGrowthDesign, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,21 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedTimestamp'
+       */
+      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +218,9 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EpiReadyGrade'
+       *   display name: 'EpiReadySurface'
        */
-      epiReadyGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      epiReadySurface: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +236,21 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEpiReady'
+       *   display name: 'OntologyVerificationState'
        */
-      isEpiReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      lotQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceFinishRaNm'
+       *   display name: 'SpecificationDigest'
        */
-      surfaceFinishRaNm: $PropertyDef<'double', 'nullable', 'single'>;
+      specificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +268,7 @@ export interface WaferSpecification extends $ObjectTypeDefinition {
        *
        *   display name: 'WaferDiameterMm'
        */
-      waferDiameterMm: $PropertyDef<'integer', 'nullable', 'single'>;
+      waferDiameterMm: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.WaferSpecification';
     status: 'ACTIVE';

@@ -14,8 +14,14 @@ export namespace renewSafetyAttestation {
     attestationExpiry: {
       displayName: 'AttestationExpiry';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,35 +53,35 @@ export namespace renewSafetyAttestation {
       nullable: false;
       type: 'string';
     };
-    hazardClass: {
-      displayName: 'HazardClass';
+    hazardLevel: {
+      displayName: 'HazardLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isAttestationCurrent: {
-      displayName: 'IsAttestationCurrent';
+    lastRenewal: {
+      displayName: 'LastRenewal';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    ppeRequirementLevel: {
-      displayName: 'PpeRequirementLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    precursorName: {
-      displayName: 'PrecursorName';
+    precursorType: {
+      displayName: 'PrecursorType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    storageTemperatureCelsius: {
-      displayName: 'StorageTemperatureCelsius';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +98,12 @@ export namespace renewSafetyAttestation {
   };
 
   /**
-   * Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.
+   * Renew an expired precursor safety attestation with updated hazard assessment.
    */
   export interface Params {
-    readonly attestationExpiry?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestationExpiry: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +115,15 @@ export namespace renewSafetyAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardClass: ActionParam.PrimitiveType<'string'>;
+    readonly hazardLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAttestationCurrent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastRenewal?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly ppeRequirementLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly precursorName: ActionParam.PrimitiveType<'string'>;
+    readonly precursorType: ActionParam.PrimitiveType<'string'>;
 
-    readonly storageTemperatureCelsius: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace renewSafetyAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.
+     * Renew an expired precursor safety attestation with updated hazard assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renewSafetyAttestation.Params,
@@ -140,30 +148,31 @@ export namespace renewSafetyAttestation {
 }
 
 /**
- * Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.
+ * Renew an expired precursor safety attestation with updated hazard assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationExpiry]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationExpiry
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hazardClass
- * @param {ActionParam.PrimitiveType<"boolean">} [isAttestationCurrent]
- * @param {ActionParam.PrimitiveType<"string">} [ppeRequirementLevel]
- * @param {ActionParam.PrimitiveType<"string">} precursorName
- * @param {ActionParam.PrimitiveType<"double">} storageTemperatureCelsius
+ * @param {ActionParam.PrimitiveType<"string">} hazardLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRenewal]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} precursorType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface renewSafetyAttestation extends ActionDefinition<renewSafetyAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renewSafetyAttestation';
-    description: 'Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.';
+    description: 'Renew an expired precursor safety attestation with updated hazard assessment.';
     displayName: 'Renew Safety Attestation';
     modifiedEntities: {
       PrecursorSafetyAttestation: {

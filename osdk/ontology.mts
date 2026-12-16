@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,123 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hotaru under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objSubstrateProcessStage = defineObject({
-  apiName: "SubstrateProcessStage",
-  displayName: "Substrate Process Stage",
-  pluralDisplayName: "Substrate Process Stages",
-  description: "A discrete stage in the InP substrate chain (synthesis, bulk-growth, wafering, surface-prep) with open-maturity classification and governance status.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    stageName: str(),
-    maturityLevel: str(),
-    governanceGate: str(),
-    isPublicationReady: bool(),
-    lastReviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objCrystalGrowthDesign = defineObject({
   apiName: "CrystalGrowthDesign",
   displayName: "Crystal Growth Design",
   pluralDisplayName: "Crystal Growth Designs",
-  description: "A design artifact for single-crystal InP boule growth via LEC, VGF, or VB methods, capturing thermal gradients, dopant profiles, and dislocation density targets.",
+  description: "Design record for single-crystal boule growth (LEC / VGF / VB) of InP substrate material.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     growthMethod: str(),
-    dopantProfile: str(),
-    targetDislocationDensity: dbl(),
-    thermalGradientKperCm: dbl(),
-    isSimulationValidated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWaferSpecification = defineObject({
-  apiName: "WaferSpecification",
-  displayName: "Wafer Specification",
-  pluralDisplayName: "Wafer Specifications",
-  description: "A specification artifact for an InP wafer lot including orientation, diameter, surface finish, and epitaxial readiness criteria.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    waferDiameterMm: int(),
-    crystalOrientation: str(),
-    surfaceFinishRaNm: dbl(),
-    epiReadyGrade: str(),
-    lotQuantity: int(),
-    isEpiReady: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetDopantConcentration: dbl(),
+    bouleDiameterMm: dbl(),
+    designTimestamp: ts(),
+    epiReady: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,22 +155,23 @@ export const objPrecursorSafetyAttestation = defineObject({
   apiName: "PrecursorSafetyAttestation",
   displayName: "Precursor Safety Attestation",
   pluralDisplayName: "Precursor Safety Attestations",
-  description: "A safety attestation artifact for phosphorus and indium precursor handling, documenting hazard classification, PPE requirements, and storage conditions.",
+  description: "Safety attestation record for In and P precursor handling during synthesis.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    precursorName: str(),
-    hazardClass: str(),
-    storageTemperatureCelsius: dbl(),
-    ppeRequirementLevel: str(),
+    precursorType: str(),
+    hazardLevel: str(),
     attestationExpiry: ts(),
-    isAttestationCurrent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastRenewal: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,22 +181,24 @@ export const objProcessKnowledgeRecord = defineObject({
   apiName: "ProcessKnowledgeRecord",
   displayName: "Process Knowledge Record",
   pluralDisplayName: "Process Knowledge Records",
-  description: "A knowledge artifact capturing process parameters, observations, and lessons learned from substrate processing stages, intended for open commons publication.",
+  description: "Open-published process knowledge artifact covering synthesis, growth, wafering, or surface-prep stages.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    knowledgeCategory: str(),
-    processParameters: str(),
-    confidenceScore: dbl(),
-    isPeerReviewed: bool(),
-    publicationStatus: str(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    processStage: str(),
+    openMaturity: str(),
+    knowledgeDigest: str(),
+    publishedAt: ts(),
+    isPublic: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,210 +208,255 @@ export const objSilenHotaruReview = defineObject({
   apiName: "SilenHotaruReview",
   displayName: "Silicon-Hotaru Review",
   pluralDisplayName: "Silicon-Hotaru Reviews",
-  description: "A governance review artifact cross-referencing Hotaru III-V substrate knowledge against the Iwakura/Fuigo indirect-transition silicon track (ADR-2605242500) for coherence and non-d",
+  description: "Governance review record evaluating a design or knowledge artifact against ADR-2605265500 §2 constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reviewScope: str(),
-    siliconTrackReference: str(),
-    overlapFindings: str(),
-    reviewerCount: int(),
-    isApproved: bool(),
-    reviewCompletedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewStatus: str(),
+    reviewerActorDid: str(),
+    reviewTimestamp: ts(),
+    manufacturingProhibited: bool(),
+    reviewDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkStageContainsDesign = defineLink({
-  apiName: "stageContainsDesign",
+export const objSubstrateProcessStage = defineObject({
+  apiName: "SubstrateProcessStage",
+  displayName: "Substrate Process Stage",
+  pluralDisplayName: "Substrate Process Stages",
+  description: "Node in the InP substrate chain representing a discrete fabrication or datafication stage.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stageName: str(),
+    stageOrder: int(),
+    openMaturity: str(),
+    activationTimestamp: ts(),
+    isOperational: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objWaferSpecification = defineObject({
+  apiName: "WaferSpecification",
+  displayName: "Wafer Specification",
+  pluralDisplayName: "Wafer Specifications",
+  description: "Specification record for an InP wafer including dimensions, orientation, and epi-readiness criteria.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    waferDiameterMm: dbl(),
+    crystalOrientation: str(),
+    epiReadySurface: bool(),
+    specificationDigest: str(),
+    createdTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkGrowthDesignForStage = defineLink({
+  apiName: "growthDesignForStage",
   one: {
-    object: objSubstrateProcessStage,
+    object: objCrystalGrowthDesign,
     metadata: {
-      apiName: "designs",
-      displayName: "designs",
-      pluralDisplayName: "designs",
+      apiName: "parentStage",
+      displayName: "parentStage",
+      pluralDisplayName: "parentStage",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCrystalGrowthDesign,
+    object: objSubstrateProcessStage,
     metadata: {
-      apiName: "stage",
-      displayName: "stage",
-      pluralDisplayName: "stage",
+      apiName: "childDesigns",
+      displayName: "childDesigns",
+      pluralDisplayName: "childDesigns",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDesignYieldsWafer = defineLink({
-  apiName: "designYieldsWafer",
+export const linkSafetyAttestationCoversStage = defineLink({
+  apiName: "safetyAttestationCoversStage",
   one: {
-    object: objCrystalGrowthDesign,
-    metadata: {
-      apiName: "waferSpecs",
-      displayName: "waferSpecs",
-      pluralDisplayName: "waferSpecs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objWaferSpecification,
-    metadata: {
-      apiName: "design",
-      displayName: "design",
-      pluralDisplayName: "design",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkStageRequiresAttestation = defineLink({
-  apiName: "stageRequiresAttestation",
-  one: {
-    object: objSubstrateProcessStage,
-    metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objPrecursorSafetyAttestation,
     metadata: {
-      apiName: "stage",
-      displayName: "stage",
-      pluralDisplayName: "stage",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkStageDocumentsKnowledge = defineLink({
-  apiName: "stageDocumentsKnowledge",
-  one: {
-    object: objSubstrateProcessStage,
-    metadata: {
-      apiName: "knowledgeRecords",
-      displayName: "knowledgeRecords",
-      pluralDisplayName: "knowledgeRecords",
+      apiName: "parentStage",
+      displayName: "parentStage",
+      pluralDisplayName: "parentStage",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objProcessKnowledgeRecord,
+    object: objSubstrateProcessStage,
     metadata: {
-      apiName: "stage",
-      displayName: "stage",
-      pluralDisplayName: "stage",
+      apiName: "childAttestations",
+      displayName: "childAttestations",
+      pluralDisplayName: "childAttestations",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewCoversStage = defineLink({
-  apiName: "reviewCoversStage",
+export const linkKnowledgeRecordForStage = defineLink({
+  apiName: "knowledgeRecordForStage",
+  one: {
+    object: objProcessKnowledgeRecord,
+    metadata: {
+      apiName: "parentStage",
+      displayName: "parentStage",
+      pluralDisplayName: "parentStage",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubstrateProcessStage,
+    metadata: {
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReviewEvaluatesDesign = defineLink({
+  apiName: "reviewEvaluatesDesign",
   one: {
     object: objSilenHotaruReview,
     metadata: {
-      apiName: "coveredStages",
-      displayName: "coveredStages",
-      pluralDisplayName: "coveredStages",
+      apiName: "parentDesign",
+      displayName: "parentDesign",
+      pluralDisplayName: "parentDesign",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSubstrateProcessStage,
+    object: objCrystalGrowthDesign,
     metadata: {
-      apiName: "review",
-      displayName: "review",
-      pluralDisplayName: "review",
+      apiName: "childReviews",
+      displayName: "childReviews",
+      pluralDisplayName: "childReviews",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionPublishKnowledgeRecord = defineCreateObjectAction({
-  objectType: objProcessKnowledgeRecord,
-  apiName: "publish-knowledge-record",
-  displayName: "Publish Knowledge Record",
-  description: "Transitions a ProcessKnowledgeRecord from reviewed status to published, making it available in the open commons. Requires peer review boolean to be true.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    knowledgeCategory: reqStr(),
-    processParameters: reqStr(),
-    confidenceScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkWaferSpecDerivedFromDesign = defineLink({
+  apiName: "waferSpecDerivedFromDesign",
+  one: {
+    object: objWaferSpecification,
+    metadata: {
+      apiName: "parentDesign",
+      displayName: "parentDesign",
+      pluralDisplayName: "parentDesign",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objCrystalGrowthDesign,
+    metadata: {
+      apiName: "childSpecs",
+      displayName: "childSpecs",
+      pluralDisplayName: "childSpecs",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionValidateCrystalGrowthDesign = defineCreateObjectAction({
-  objectType: objCrystalGrowthDesign,
-  apiName: "validate-crystal-growth-design",
-  displayName: "Validate Crystal Growth Design",
-  description: "Marks a CrystalGrowthDesign as simulation-validated after running the wafer_fab_design state machine cell. Sets isSimulationValidated to true.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    growthMethod: reqStr(),
-    dopantProfile: reqStr(),
-    targetDislocationDensity: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hotaruInpSubstrateCommonsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hotaruInpSubstrateCommonsGovernedRecords",
+      displayName: "hotaruInpSubstrateCommonsGovernedRecords",
+      pluralDisplayName: "hotaruInpSubstrateCommonsGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objCrystalGrowthDesign,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionRenewSafetyAttestation = defineCreateObjectAction({
-  objectType: objPrecursorSafetyAttestation,
-  apiName: "renew-safety-attestation",
-  displayName: "Renew Safety Attestation",
-  description: "Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    precursorName: reqStr(),
-    hazardClass: reqStr(),
-    storageTemperatureCelsius: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "hotaruInpSubstrateCommonsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hotaruInpSubstrateCommonsDomainItems",
+      displayName: "hotaruInpSubstrateCommonsDomainItems",
+      pluralDisplayName: "hotaruInpSubstrateCommonsDomainItems",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objCrystalGrowthDesign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApproveHotaruReview = defineCreateObjectAction({
   objectType: objSilenHotaruReview,
   apiName: "approve-hotaru-review",
   displayName: "Approve Hotaru Review",
-  description: "Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.",
+  description: "Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reviewScope: reqStr(),
-    siliconTrackReference: reqStr(),
-    overlapFindings: reqStr(),
+    reviewStatus: reqStr(),
+    reviewerActorDid: reqStr(),
+    reviewTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +469,70 @@ export const actionFlagWaferNotEpiReady = defineCreateObjectAction({
   objectType: objWaferSpecification,
   apiName: "flag-wafer-not-epi-ready",
   displayName: "Flag Wafer Not Epi-Ready",
-  description: "Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.",
+  description: "Mark a wafer specification as not meeting epi-ready surface criteria.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    waferDiameterMm: reqInt(),
+    waferDiameterMm: reqDbl(),
     crystalOrientation: reqStr(),
-    surfaceFinishRaNm: reqDbl(),
+    epiReadySurface: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishKnowledgeRecord = defineCreateObjectAction({
+  objectType: objProcessKnowledgeRecord,
+  apiName: "publish-knowledge-record",
+  displayName: "Publish Knowledge Record",
+  description: "Publish a process knowledge record to the open-source commons.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    processStage: reqStr(),
+    openMaturity: reqStr(),
+    knowledgeDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRenewSafetyAttestation = defineCreateObjectAction({
+  objectType: objPrecursorSafetyAttestation,
+  apiName: "renew-safety-attestation",
+  displayName: "Renew Safety Attestation",
+  description: "Renew an expired precursor safety attestation with updated hazard assessment.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    precursorType: reqStr(),
+    hazardLevel: reqStr(),
+    attestationExpiry: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateCrystalGrowthDesign = defineCreateObjectAction({
+  objectType: objCrystalGrowthDesign,
+  apiName: "validate-crystal-growth-design",
+  displayName: "Validate Crystal Growth Design",
+  description: "Run validation checks on a crystal growth design and compute the validation digest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    growthMethod: reqStr(),
+    targetDopantConcentration: reqDbl(),
+    bouleDiameterMm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

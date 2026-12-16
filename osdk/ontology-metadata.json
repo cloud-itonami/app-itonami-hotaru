@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-hotaru-review": {
       "apiName": "approve-hotaru-review",
-      "description": "Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.",
+      "description": "Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.",
       "displayName": "Approve Hotaru Review",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,57 +109,66 @@
             }
           }
         },
-        "isApproved": {
+        "manufacturingProhibited": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "ManufacturingProhibited",
           "required": false,
           "typeClasses": []
         },
-        "overlapFindings": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OverlapFindings",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "reviewCompletedAt": {
+        "reviewTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewCompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewScope",
+          "displayName": "ReviewTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "reviewerCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReviewerCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "siliconTrackReference": {
+        "reviewerActorDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SiliconTrackReference",
+          "displayName": "ReviewerActorDid",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "flag-wafer-not-epi-ready": {
       "apiName": "flag-wafer-not-epi-ready",
-      "description": "Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.",
+      "description": "Mark a wafer specification as not meeting epi-ready surface criteria.",
       "displayName": "Flag Wafer Not Epi-Ready",
       "operations": [
         {
@@ -187,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,6 +221,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "createdTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "crystalOrientation": {
@@ -223,13 +259,13 @@
           "required": true,
           "typeClasses": []
         },
-        "epiReadyGrade": {
+        "epiReadySurface": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "EpiReadyGrade",
-          "required": false,
+          "displayName": "EpiReadySurface",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -294,31 +330,31 @@
             }
           }
         },
-        "isEpiReady": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsEpiReady",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lotQuantity": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LotQuantity",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "surfaceFinishRaNm": {
+        "specificationDigest": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SurfaceFinishRaNm",
-          "required": true,
+          "displayName": "SpecificationDigest",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -341,7 +377,7 @@
         },
         "waferDiameterMm": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "WaferDiameterMm",
@@ -354,7 +390,7 @@
     },
     "publish-knowledge-record": {
       "apiName": "publish-knowledge-record",
-      "description": "Transitions a ProcessKnowledgeRecord from reviewed status to published, making it available in the open commons. Requires peer review boolean to be true.",
+      "description": "Publish a process knowledge record to the open-source commons.",
       "displayName": "Publish Knowledge Record",
       "operations": [
         {
@@ -363,13 +399,13 @@
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -461,48 +497,66 @@
             }
           }
         },
-        "isPeerReviewed": {
+        "isPublic": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPeerReviewed",
+          "displayName": "IsPublic",
           "required": false,
           "typeClasses": []
         },
-        "knowledgeCategory": {
+        "knowledgeDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KnowledgeCategory",
+          "displayName": "KnowledgeDigest",
           "required": true,
           "typeClasses": []
         },
-        "processParameters": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProcessParameters",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "recordedAt": {
+        "openMaturity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OpenMaturity",
+          "required": true,
+          "typeClasses": []
+        },
+        "processStage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcessStage",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +584,7 @@
     },
     "renew-safety-attestation": {
       "apiName": "renew-safety-attestation",
-      "description": "Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell.",
+      "description": "Renew an expired precursor safety attestation with updated hazard assessment.",
       "displayName": "Renew Safety Attestation",
       "operations": [
         {
@@ -545,6 +599,15 @@
           },
           "description": "",
           "displayName": "AttestationExpiry",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -637,49 +700,49 @@
             }
           }
         },
-        "hazardClass": {
+        "hazardLevel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HazardClass",
+          "displayName": "HazardLevel",
           "required": true,
           "typeClasses": []
         },
-        "isAttestationCurrent": {
+        "lastRenewal": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsAttestationCurrent",
+          "displayName": "LastRenewal",
           "required": false,
           "typeClasses": []
         },
-        "ppeRequirementLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PpeRequirementLevel",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "precursorName": {
+        "precursorType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PrecursorName",
+          "displayName": "PrecursorType",
           "required": true,
           "typeClasses": []
         },
-        "storageTemperatureCelsius": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StorageTemperatureCelsius",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +769,7 @@
     },
     "validate-crystal-growth-design": {
       "apiName": "validate-crystal-growth-design",
-      "description": "Marks a CrystalGrowthDesign as simulation-validated after running the wafer_fab_design state machine cell. Sets isSimulationValidated to true.",
+      "description": "Run validation checks on a crystal growth design and compute the validation digest.",
       "displayName": "Validate Crystal Growth Design",
       "operations": [
         {
@@ -715,6 +778,24 @@
         }
       ],
       "parameters": {
+        "bouleDiameterMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BouleDiameterMm",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -724,13 +805,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dopantProfile": {
+        "designTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DopantProfile",
-          "required": true,
+          "displayName": "DesignTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -749,6 +830,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "epiReady": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EpiReady",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -822,31 +912,31 @@
           "required": true,
           "typeClasses": []
         },
-        "isSimulationValidated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSimulationValidated",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "targetDislocationDensity": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetDopantConcentration": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TargetDislocationDensity",
+          "displayName": "TargetDopantConcentration",
           "required": true,
-          "typeClasses": []
-        },
-        "thermalGradientKperCm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ThermalGradientKperCm",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -874,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hotaru under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CrystalGrowthDesign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,20 +1075,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "stage",
-          "cardinality": "ONE",
-          "displayName": "stage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-contains-design.CrystalGrowthDesign",
+          "apiName": "parentStage",
+          "cardinality": "MANY",
+          "displayName": "parentStage",
+          "linkTypeRid": "ri.CrystalGrowthDesign.growth-design-for-stage.SubstrateProcessStage",
           "objectTypeApiName": "SubstrateProcessStage",
           "status": "ACTIVE"
         },
         {
-          "apiName": "waferSpecs",
-          "cardinality": "MANY",
-          "displayName": "waferSpecs",
-          "linkTypeRid": "ri.CrystalGrowthDesign.design-yields-wafer.WaferSpecification",
+          "apiName": "childReviews",
+          "cardinality": "ONE",
+          "displayName": "childReviews",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenHotaruReview.review-evaluates-design.CrystalGrowthDesign",
+          "objectTypeApiName": "SilenHotaruReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "childSpecs",
+          "cardinality": "ONE",
+          "displayName": "childSpecs",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WaferSpecification.wafer-spec-derived-from-design.CrystalGrowthDesign",
           "objectTypeApiName": "WaferSpecification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hotaru-inp-substrate-commons-to-repository-anchor.CrystalGrowthDesign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hotaru-inp-substrate-commons-to-canonical-parent.CrystalGrowthDesign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1014,7 +1123,7 @@
         "aliases": [],
         "apiName": "CrystalGrowthDesign",
         "datasources": [],
-        "description": "A design artifact for single-crystal InP boule growth via LEC, VGF, or VB methods, capturing thermal gradients, dopant profiles, and dislocation density targets.",
+        "description": "Design record for single-crystal boule growth (LEC / VGF / VB) of InP substrate material.",
         "displayName": "Crystal Growth Design",
         "icon": {
           "color": "#2D72D2",
@@ -1024,6 +1133,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "bouleDiameterMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BouleDiameterMm",
+            "rid": "ri.CrystalGrowthDesign.bouleDiameterMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CrystalGrowthDesign.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1036,12 +1169,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dopantProfile": {
+          "designTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DopantProfile",
-            "rid": "ri.CrystalGrowthDesign.dopantProfile",
+            "displayName": "DesignTimestamp",
+            "rid": "ri.CrystalGrowthDesign.designTimestamp",
             "status": {
               "type": "active"
             },
@@ -1066,6 +1199,18 @@
             },
             "displayName": "EntityId",
             "rid": "ri.CrystalGrowthDesign.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "epiReady": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EpiReady",
+            "rid": "ri.CrystalGrowthDesign.epiReady",
             "status": {
               "type": "active"
             },
@@ -1108,36 +1253,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSimulationValidated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSimulationValidated",
-            "rid": "ri.CrystalGrowthDesign.isSimulationValidated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CrystalGrowthDesign.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetDislocationDensity": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TargetDislocationDensity",
-            "rid": "ri.CrystalGrowthDesign.targetDislocationDensity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CrystalGrowthDesign.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "thermalGradientKperCm": {
+          "targetDopantConcentration": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ThermalGradientKperCm",
-            "rid": "ri.CrystalGrowthDesign.thermalGradientKperCm",
+            "displayName": "TargetDopantConcentration",
+            "rid": "ri.CrystalGrowthDesign.targetDopantConcentration",
             "status": {
               "type": "active"
             },
@@ -1178,7 +1323,7 @@
     "PrecursorSafetyAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1187,11 +1332,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "stage",
-          "cardinality": "ONE",
-          "displayName": "stage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-requires-attestation.PrecursorSafetyAttestation",
+          "apiName": "parentStage",
+          "cardinality": "MANY",
+          "displayName": "parentStage",
+          "linkTypeRid": "ri.PrecursorSafetyAttestation.safety-attestation-covers-stage.SubstrateProcessStage",
           "objectTypeApiName": "SubstrateProcessStage",
           "status": "ACTIVE"
         }
@@ -1200,7 +1344,7 @@
         "aliases": [],
         "apiName": "PrecursorSafetyAttestation",
         "datasources": [],
-        "description": "A safety attestation artifact for phosphorus and indium precursor handling, documenting hazard classification, PPE requirements, and storage conditions.",
+        "description": "Safety attestation record for In and P precursor handling during synthesis.",
         "displayName": "Precursor Safety Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1216,6 +1360,18 @@
             },
             "displayName": "AttestationExpiry",
             "rid": "ri.PrecursorSafetyAttestation.attestationExpiry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PrecursorSafetyAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1282,60 +1438,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardClass": {
+          "hazardLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HazardClass",
-            "rid": "ri.PrecursorSafetyAttestation.hazardClass",
+            "displayName": "HazardLevel",
+            "rid": "ri.PrecursorSafetyAttestation.hazardLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAttestationCurrent": {
+          "lastRenewal": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsAttestationCurrent",
-            "rid": "ri.PrecursorSafetyAttestation.isAttestationCurrent",
+            "displayName": "LastRenewal",
+            "rid": "ri.PrecursorSafetyAttestation.lastRenewal",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ppeRequirementLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PpeRequirementLevel",
-            "rid": "ri.PrecursorSafetyAttestation.ppeRequirementLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "precursorName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PrecursorName",
-            "rid": "ri.PrecursorSafetyAttestation.precursorName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PrecursorSafetyAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageTemperatureCelsius": {
+          "precursorType": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "StorageTemperatureCelsius",
-            "rid": "ri.PrecursorSafetyAttestation.storageTemperatureCelsius",
+            "displayName": "PrecursorType",
+            "rid": "ri.PrecursorSafetyAttestation.precursorType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PrecursorSafetyAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1376,7 +1532,7 @@
     "ProcessKnowledgeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1385,11 +1541,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "stage",
-          "cardinality": "ONE",
-          "displayName": "stage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-documents-knowledge.ProcessKnowledgeRecord",
+          "apiName": "parentStage",
+          "cardinality": "MANY",
+          "displayName": "parentStage",
+          "linkTypeRid": "ri.ProcessKnowledgeRecord.knowledge-record-for-stage.SubstrateProcessStage",
           "objectTypeApiName": "SubstrateProcessStage",
           "status": "ACTIVE"
         }
@@ -1398,7 +1553,7 @@
         "aliases": [],
         "apiName": "ProcessKnowledgeRecord",
         "datasources": [],
-        "description": "A knowledge artifact capturing process parameters, observations, and lessons learned from substrate processing stages, intended for open commons publication.",
+        "description": "Open-published process knowledge artifact covering synthesis, growth, wafering, or surface-prep stages.",
         "displayName": "Process Knowledge Record",
         "icon": {
           "color": "#2D72D2",
@@ -1408,12 +1563,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ProcessKnowledgeRecord.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcessKnowledgeRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1480,60 +1635,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPeerReviewed": {
+          "isPublic": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPeerReviewed",
-            "rid": "ri.ProcessKnowledgeRecord.isPeerReviewed",
+            "displayName": "IsPublic",
+            "rid": "ri.ProcessKnowledgeRecord.isPublic",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "knowledgeCategory": {
+          "knowledgeDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KnowledgeCategory",
-            "rid": "ri.ProcessKnowledgeRecord.knowledgeCategory",
+            "displayName": "KnowledgeDigest",
+            "rid": "ri.ProcessKnowledgeRecord.knowledgeDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processParameters": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProcessParameters",
-            "rid": "ri.ProcessKnowledgeRecord.processParameters",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcessKnowledgeRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationStatus": {
+          "openMaturity": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationStatus",
-            "rid": "ri.ProcessKnowledgeRecord.publicationStatus",
+            "displayName": "OpenMaturity",
+            "rid": "ri.ProcessKnowledgeRecord.openMaturity",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "processStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcessStage",
+            "rid": "ri.ProcessKnowledgeRecord.processStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.ProcessKnowledgeRecord.recordedAt",
+            "displayName": "PublishedAt",
+            "rid": "ri.ProcessKnowledgeRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcessKnowledgeRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1574,7 +1753,7 @@
     "SilenHotaruReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1583,11 +1762,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredStages",
+          "apiName": "parentDesign",
           "cardinality": "MANY",
-          "displayName": "coveredStages",
-          "linkTypeRid": "ri.SilenHotaruReview.review-covers-stage.SubstrateProcessStage",
-          "objectTypeApiName": "SubstrateProcessStage",
+          "displayName": "parentDesign",
+          "linkTypeRid": "ri.SilenHotaruReview.review-evaluates-design.CrystalGrowthDesign",
+          "objectTypeApiName": "CrystalGrowthDesign",
           "status": "ACTIVE"
         }
       ],
@@ -1595,7 +1774,7 @@
         "aliases": [],
         "apiName": "SilenHotaruReview",
         "datasources": [],
-        "description": "A governance review artifact cross-referencing Hotaru III-V substrate knowledge against the Iwakura/Fuigo indirect-transition silicon track (ADR-2605242500) for coherence and non-d",
+        "description": "Governance review record evaluating a design or knowledge artifact against ADR-2605265500 §2 constraints.",
         "displayName": "Silicon-Hotaru Review",
         "icon": {
           "color": "#2D72D2",
@@ -1605,6 +1784,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenHotaruReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1665,72 +1856,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "manufacturingProhibited": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SilenHotaruReview.isApproved",
+            "displayName": "ManufacturingProhibited",
+            "rid": "ri.SilenHotaruReview.manufacturingProhibited",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "overlapFindings": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OverlapFindings",
-            "rid": "ri.SilenHotaruReview.overlapFindings",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenHotaruReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewCompletedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenHotaruReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewDigest",
+            "rid": "ri.SilenHotaruReview.reviewDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.SilenHotaruReview.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewCompletedAt",
-            "rid": "ri.SilenHotaruReview.reviewCompletedAt",
+            "displayName": "ReviewTimestamp",
+            "rid": "ri.SilenHotaruReview.reviewTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewScope": {
+          "reviewerActorDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewScope",
-            "rid": "ri.SilenHotaruReview.reviewScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewerCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ReviewerCount",
-            "rid": "ri.SilenHotaruReview.reviewerCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siliconTrackReference": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SiliconTrackReference",
-            "rid": "ri.SilenHotaruReview.siliconTrackReference",
+            "displayName": "ReviewerActorDid",
+            "rid": "ri.SilenHotaruReview.reviewerActorDid",
             "status": {
               "type": "active"
             },
@@ -1771,7 +1974,7 @@
     "SubstrateProcessStage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1780,36 +1983,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "designs",
-          "cardinality": "MANY",
-          "displayName": "designs",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-contains-design.CrystalGrowthDesign",
+          "apiName": "childDesigns",
+          "cardinality": "ONE",
+          "displayName": "childDesigns",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CrystalGrowthDesign.growth-design-for-stage.SubstrateProcessStage",
           "objectTypeApiName": "CrystalGrowthDesign",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestations",
-          "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-requires-attestation.PrecursorSafetyAttestation",
+          "apiName": "childAttestations",
+          "cardinality": "ONE",
+          "displayName": "childAttestations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PrecursorSafetyAttestation.safety-attestation-covers-stage.SubstrateProcessStage",
           "objectTypeApiName": "PrecursorSafetyAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "knowledgeRecords",
-          "cardinality": "MANY",
-          "displayName": "knowledgeRecords",
-          "linkTypeRid": "ri.SubstrateProcessStage.stage-documents-knowledge.ProcessKnowledgeRecord",
-          "objectTypeApiName": "ProcessKnowledgeRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "review",
+          "apiName": "childRecords",
           "cardinality": "ONE",
-          "displayName": "review",
+          "displayName": "childRecords",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SilenHotaruReview.review-covers-stage.SubstrateProcessStage",
-          "objectTypeApiName": "SilenHotaruReview",
+          "linkTypeRid": "ri.ProcessKnowledgeRecord.knowledge-record-for-stage.SubstrateProcessStage",
+          "objectTypeApiName": "ProcessKnowledgeRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1817,7 +2014,7 @@
         "aliases": [],
         "apiName": "SubstrateProcessStage",
         "datasources": [],
-        "description": "A discrete stage in the InP substrate chain (synthesis, bulk-growth, wafering, surface-prep) with open-maturity classification and governance status.",
+        "description": "Node in the InP substrate chain representing a discrete fabrication or datafication stage.",
         "displayName": "Substrate Process Stage",
         "icon": {
           "color": "#2D72D2",
@@ -1827,6 +2024,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.SubstrateProcessStage.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubstrateProcessStage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1875,18 +2096,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceGate": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceGate",
-            "rid": "ri.SubstrateProcessStage.governanceGate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1899,36 +2108,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublicationReady": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublicationReady",
-            "rid": "ri.SubstrateProcessStage.isPublicationReady",
+            "displayName": "IsOperational",
+            "rid": "ri.SubstrateProcessStage.isOperational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastReviewedAt",
-            "rid": "ri.SubstrateProcessStage.lastReviewedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "maturityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.SubstrateProcessStage.maturityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubstrateProcessStage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openMaturity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OpenMaturity",
+            "rid": "ri.SubstrateProcessStage.openMaturity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubstrateProcessStage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1941,6 +2162,18 @@
             },
             "displayName": "StageName",
             "rid": "ri.SubstrateProcessStage.stageName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stageOrder": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "StageOrder",
+            "rid": "ri.SubstrateProcessStage.stageOrder",
             "status": {
               "type": "active"
             },
@@ -1981,7 +2214,7 @@
     "WaferSpecification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1990,11 +2223,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "design",
-          "cardinality": "ONE",
-          "displayName": "design",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CrystalGrowthDesign.design-yields-wafer.WaferSpecification",
+          "apiName": "parentDesign",
+          "cardinality": "MANY",
+          "displayName": "parentDesign",
+          "linkTypeRid": "ri.WaferSpecification.wafer-spec-derived-from-design.CrystalGrowthDesign",
           "objectTypeApiName": "CrystalGrowthDesign",
           "status": "ACTIVE"
         }
@@ -2003,7 +2235,7 @@
         "aliases": [],
         "apiName": "WaferSpecification",
         "datasources": [],
-        "description": "A specification artifact for an InP wafer lot including orientation, diameter, surface finish, and epitaxial readiness criteria.",
+        "description": "Specification record for an InP wafer including dimensions, orientation, and epi-readiness criteria.",
         "displayName": "Wafer Specification",
         "icon": {
           "color": "#2D72D2",
@@ -2013,12 +2245,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaferSpecification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.WaferSpecification.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedTimestamp",
+            "rid": "ri.WaferSpecification.createdTimestamp",
             "status": {
               "type": "active"
             },
@@ -2061,12 +2317,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "epiReadyGrade": {
+          "epiReadySurface": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EpiReadyGrade",
-            "rid": "ri.WaferSpecification.epiReadyGrade",
+            "displayName": "EpiReadySurface",
+            "rid": "ri.WaferSpecification.epiReadySurface",
             "status": {
               "type": "active"
             },
@@ -2097,36 +2353,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEpiReady": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsEpiReady",
-            "rid": "ri.WaferSpecification.isEpiReady",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaferSpecification.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotQuantity": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "LotQuantity",
-            "rid": "ri.WaferSpecification.lotQuantity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaferSpecification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surfaceFinishRaNm": {
+          "specificationDigest": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SurfaceFinishRaNm",
-            "rid": "ri.WaferSpecification.surfaceFinishRaNm",
+            "displayName": "SpecificationDigest",
+            "rid": "ri.WaferSpecification.specificationDigest",
             "status": {
               "type": "active"
             },
@@ -2159,7 +2415,7 @@
           },
           "waferDiameterMm": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "WaferDiameterMm",
             "rid": "ri.WaferSpecification.waferDiameterMm",
@@ -2175,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hotaruInpSubstrateCommonsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hotaruInpSubstrateCommonsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hotaru-inp-substrate-commons-to-repository-anchor.CrystalGrowthDesign",
+          "objectTypeApiName": "CrystalGrowthDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hotaruInpSubstrateCommonsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hotaruInpSubstrateCommonsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hotaru-inp-substrate-commons-to-canonical-parent.CrystalGrowthDesign",
+          "objectTypeApiName": "CrystalGrowthDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHotaru",
-    "description": "Ontology for the open-publication datafication commons governing InP substrate design, synthesis, crystal growth, wafering, and surface preparation knowledge artifacts under ADR-2605265500 R4+ re-eval",
+    "description": "Governed ontology for open-source III-V / InP substrate design, datafication, and simulation artifacts under ADR-2605265500 §2 manufacturing prohibition.",
     "displayName": "Hotaru III-V Substrate Commons",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hotaru-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

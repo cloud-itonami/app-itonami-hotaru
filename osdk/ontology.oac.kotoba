@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hotaru")
   (:iri-base "https://itonami.cloud/ns/hotaru-inp-substrate-commons#")
-
-  (class :hotaru-inp-substrate-commons/SubstrateProcessStage
-    (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
-    (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/stageName :hotaru-inp-substrate-commons/maturityLevel :hotaru-inp-substrate-commons/governanceGate :hotaru-inp-substrate-commons/isPublicationReady :hotaru-inp-substrate-commons/lastReviewedAt])
-    (:invariant "A SubstrateProcessStage may only be marked isPublicationReady when all linked PrecursorSafetyAttestation records have isAttestationCurrent e")
-    (:meaning "Governs the lifecycle and publication readiness of each stage in the InP substrate chain from synthesis through surface preparation."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :hotaru-inp-substrate-commons/CrystalGrowthDesign
     (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/growthMethod :hotaru-inp-substrate-commons/dopantProfile :hotaru-inp-substrate-commons/targetDislocationDensity :hotaru-inp-substrate-commons/thermalGradientKperCm :hotaru-inp-substrate-commons/isSimulationValidated])
-    (:invariant "A CrystalGrowthDesign linked to a WaferSpecification must have isSimulationValidated equal to true and targetDislocationDensity must be grea")
-    (:meaning "Ensures that crystal growth designs meet thermal, dopant, and dislocation density specifications before wafering proceeds."))
-
-  (class :hotaru-inp-substrate-commons/WaferSpecification
-    (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
-    (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/waferDiameterMm :hotaru-inp-substrate-commons/crystalOrientation :hotaru-inp-substrate-commons/surfaceFinishRaNm :hotaru-inp-substrate-commons/epiReadyGrade :hotaru-inp-substrate-commons/lotQuantity :hotaru-inp-substrate-commons/isEpiReady])
-    (:invariant "For any SubstrateProcessStage, every linked PrecursorSafetyAttestation must have isAttestationCurrent equal to true and attestationExpiry mu")
-    (:meaning "Enforces that no substrate process stage may proceed without a current safety attestation for all required precursors."))
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/growthMethod :hotaru-inp-substrate-commons/targetDopantConcentration :hotaru-inp-substrate-commons/bouleDiameterMm :hotaru-inp-substrate-commons/designTimestamp :hotaru-inp-substrate-commons/epiReady])
+    (:invariant "All governed artifacts must carry a validationDigest and an egressPermitted flag per ADR-2608130100.")
+    (:meaning "interface"))
 
   (class :hotaru-inp-substrate-commons/PrecursorSafetyAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/precursorName :hotaru-inp-substrate-commons/hazardClass :hotaru-inp-substrate-commons/storageTemperatureCelsius :hotaru-inp-substrate-commons/ppeRequirementLevel :hotaru-inp-substrate-commons/attestationExpiry :hotaru-inp-substrate-commons/isAttestationCurrent])
-    (:invariant "A ProcessKnowledgeRecord may only transition to publicationStatus published when isPeerReviewed is true and confidenceScore is at least 0.8.")
-    (:meaning "Controls the transition of process knowledge from draft through peer review to open publication in the commons."))
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/precursorType :hotaru-inp-substrate-commons/hazardLevel :hotaru-inp-substrate-commons/attestationExpiry :hotaru-inp-substrate-commons/lastRenewal])
+    (:invariant "Process stages must maintain sequential ordering; no stage may be activated before its predecessor.")
+    (:meaning "aggregate-root"))
 
   (class :hotaru-inp-substrate-commons/ProcessKnowledgeRecord
     (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/knowledgeCategory :hotaru-inp-substrate-commons/processParameters :hotaru-inp-substrate-commons/confidenceScore :hotaru-inp-substrate-commons/isPeerReviewed :hotaru-inp-substrate-commons/publicationStatus :hotaru-inp-substrate-commons/recordedAt])
-    (:invariant "A SilenHotaruReview may only be approved when reviewScope is not empty, siliconTrackReference is non-null, and overlapFindings does not cont")
-    (:meaning "Maintains coherence between Hotaru III-V substrate knowledge and the Iwakura/Fuigo silicon indirect-transition track under ADR-2605242500."))
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/processStage :hotaru-inp-substrate-commons/openMaturity :hotaru-inp-substrate-commons/knowledgeDigest :hotaru-inp-substrate-commons/publishedAt :hotaru-inp-substrate-commons/isPublic])
+    (:invariant "A PrecursorSafetyAttestation must be renewed before attestationExpiry or it becomes invalid.")
+    (:meaning "state-machine"))
 
   (class :hotaru-inp-substrate-commons/SilenHotaruReview
     (:extends [:kotoba/Resource])
-    (:implements [:hotaru-inp-substrate-commons/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hotaru-inp-substrate-commons/entityId)
-    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/reviewScope :hotaru-inp-substrate-commons/siliconTrackReference :hotaru-inp-substrate-commons/overlapFindings :hotaru-inp-substrate-commons/reviewerCount :hotaru-inp-substrate-commons/isApproved :hotaru-inp-substrate-commons/reviewCompletedAt])
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/reviewStatus :hotaru-inp-substrate-commons/reviewerActorDid :hotaru-inp-substrate-commons/reviewTimestamp :hotaru-inp-substrate-commons/manufacturingProhibited :hotaru-inp-substrate-commons/reviewDigest])
+    (:invariant "No CrystalGrowthDesign may proceed to wafering without an approved SilenHotaruReview.")
+    (:meaning "policy-enforcement"))
+
+  (class :hotaru-inp-substrate-commons/SubstrateProcessStage
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hotaru-inp-substrate-commons/entityId)
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/stageName :hotaru-inp-substrate-commons/stageOrder :hotaru-inp-substrate-commons/openMaturity :hotaru-inp-substrate-commons/activationTimestamp :hotaru-inp-substrate-commons/isOperational])
+    (:invariant "III-V manufacturing remains PROHIBITED through R3 per ADR-2605265500 §2; only design and datafication are permitted.")
+    (:meaning "constitutional-constraint"))
+
+  (class :hotaru-inp-substrate-commons/WaferSpecification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hotaru-inp-substrate-commons/entityId)
+    (:required [:hotaru-inp-substrate-commons/entityId :hotaru-inp-substrate-commons/waferDiameterMm :hotaru-inp-substrate-commons/crystalOrientation :hotaru-inp-substrate-commons/epiReadySurface :hotaru-inp-substrate-commons/specificationDigest :hotaru-inp-substrate-commons/createdTimestamp])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A governance review artifact cross-referencing Hotaru III-V substrate knowledge against the Iwakura/Fuigo indirect-transition silicon track (ADR-2605242500) for coherence and non-d"))
+    (:meaning "Specification record for an InP wafer including dimensions, orientation, and epi-readiness criteria."))
 
-  (relation :hotaru-inp-substrate-commons/stageContainsDesign
-    (:from :hotaru-inp-substrate-commons/SubstrateProcessStage)
-    (:to :hotaru-inp-substrate-commons/CrystalGrowthDesign)
-    (:foreign-key :hotaru-inp-substrate-commons/entityId))
-
-  (relation :hotaru-inp-substrate-commons/designYieldsWafer
+  (relation :hotaru-inp-substrate-commons/growthDesignForStage
     (:from :hotaru-inp-substrate-commons/CrystalGrowthDesign)
-    (:to :hotaru-inp-substrate-commons/WaferSpecification)
-    (:foreign-key :hotaru-inp-substrate-commons/entityId))
-
-  (relation :hotaru-inp-substrate-commons/stageRequiresAttestation
-    (:from :hotaru-inp-substrate-commons/SubstrateProcessStage)
-    (:to :hotaru-inp-substrate-commons/PrecursorSafetyAttestation)
-    (:foreign-key :hotaru-inp-substrate-commons/entityId))
-
-  (relation :hotaru-inp-substrate-commons/stageDocumentsKnowledge
-    (:from :hotaru-inp-substrate-commons/SubstrateProcessStage)
-    (:to :hotaru-inp-substrate-commons/ProcessKnowledgeRecord)
-    (:foreign-key :hotaru-inp-substrate-commons/entityId))
-
-  (relation :hotaru-inp-substrate-commons/reviewCoversStage
-    (:from :hotaru-inp-substrate-commons/SilenHotaruReview)
     (:to :hotaru-inp-substrate-commons/SubstrateProcessStage)
     (:foreign-key :hotaru-inp-substrate-commons/entityId))
 
-  (action :hotaru-inp-substrate-commons/publish-knowledge-record
-    (:target :hotaru-inp-substrate-commons/ProcessKnowledgeRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Transitions a ProcessKnowledgeRecord from reviewed status to published, making it available in the open commons. Requires peer review boolean to be true."))
+  (relation :hotaru-inp-substrate-commons/safetyAttestationCoversStage
+    (:from :hotaru-inp-substrate-commons/PrecursorSafetyAttestation)
+    (:to :hotaru-inp-substrate-commons/SubstrateProcessStage)
+    (:foreign-key :hotaru-inp-substrate-commons/entityId))
 
-  (action :hotaru-inp-substrate-commons/validate-crystal-growth-design
-    (:target :hotaru-inp-substrate-commons/CrystalGrowthDesign)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a CrystalGrowthDesign as simulation-validated after running the wafer_fab_design state machine cell. Sets isSimulationValidated to true."))
+  (relation :hotaru-inp-substrate-commons/knowledgeRecordForStage
+    (:from :hotaru-inp-substrate-commons/ProcessKnowledgeRecord)
+    (:to :hotaru-inp-substrate-commons/SubstrateProcessStage)
+    (:foreign-key :hotaru-inp-substrate-commons/entityId))
 
-  (action :hotaru-inp-substrate-commons/renew-safety-attestation
-    (:target :hotaru-inp-substrate-commons/PrecursorSafetyAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Extends the attestationExpiry timestamp by one year and sets isAttestationCurrent to true, following the precursor_safety state machine cell."))
+  (relation :hotaru-inp-substrate-commons/reviewEvaluatesDesign
+    (:from :hotaru-inp-substrate-commons/SilenHotaruReview)
+    (:to :hotaru-inp-substrate-commons/CrystalGrowthDesign)
+    (:foreign-key :hotaru-inp-substrate-commons/entityId))
+
+  (relation :hotaru-inp-substrate-commons/waferSpecDerivedFromDesign
+    (:from :hotaru-inp-substrate-commons/WaferSpecification)
+    (:to :hotaru-inp-substrate-commons/CrystalGrowthDesign)
+    (:foreign-key :hotaru-inp-substrate-commons/entityId))
+
+  (cross-relation :hotaru-inp-substrate-commons/hotaruInpSubstrateCommonsToRepositoryAnchor
+    (:from :hotaru-inp-substrate-commons/CrystalGrowthDesign)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hotaru-inp-substrate-commons/repositoryAnchorId))
+
+  (cross-relation :hotaru-inp-substrate-commons/hotaruInpSubstrateCommonsToCanonicalParent
+    (:from :hotaru-inp-substrate-commons/CrystalGrowthDesign)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hotaru-inp-substrate-commons/canonicalTargetId))
 
   (action :hotaru-inp-substrate-commons/approve-hotaru-review
     (:target :hotaru-inp-substrate-commons/SilenHotaruReview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope."))
+    (:meaning "Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints."))
 
   (action :hotaru-inp-substrate-commons/flag-wafer-not-epi-ready
     (:target :hotaru-inp-substrate-commons/WaferSpecification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine."))
+    (:meaning "Mark a wafer specification as not meeting epi-ready surface criteria."))
+
+  (action :hotaru-inp-substrate-commons/publish-knowledge-record
+    (:target :hotaru-inp-substrate-commons/ProcessKnowledgeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a process knowledge record to the open-source commons."))
+
+  (action :hotaru-inp-substrate-commons/renew-safety-attestation
+    (:target :hotaru-inp-substrate-commons/PrecursorSafetyAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renew an expired precursor safety attestation with updated hazard assessment."))
+
+  (action :hotaru-inp-substrate-commons/validate-crystal-growth-design
+    (:target :hotaru-inp-substrate-commons/CrystalGrowthDesign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run validation checks on a crystal growth design and compute the validation digest."))
 
 )

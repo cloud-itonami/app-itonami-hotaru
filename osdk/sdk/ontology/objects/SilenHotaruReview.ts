@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SubstrateProcessStage } from './SubstrateProcessStage.js';
+import type { CrystalGrowthDesign } from './CrystalGrowthDesign.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,33 @@ import type {
 
 export namespace SilenHotaruReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'overlapFindings'
-    | 'reviewCompletedAt'
-    | 'reviewerCount'
-    | 'reviewScope'
-    | 'siliconTrackReference'
+    | 'manufacturingProhibited'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewDigest'
+    | 'reviewerActorDid'
+    | 'reviewStatus'
+    | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredStages: SubstrateProcessStage.ObjectSet;
+    readonly parentDesign: CrystalGrowthDesign.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +77,45 @@ export namespace SilenHotaruReview {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'ManufacturingProhibited'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly manufacturingProhibited: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverlapFindings'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly overlapFindings: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewCompletedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewCompletedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerCount'
+     *   display name: 'ReviewDigest'
      */
-    readonly reviewerCount: $PropType['integer'] | undefined;
+    readonly reviewDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewScope'
+     *   display name: 'ReviewerActorDid'
      */
-    readonly reviewScope: $PropType['string'] | undefined;
+    readonly reviewerActorDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiliconTrackReference'
+     *   display name: 'ReviewStatus'
      */
-    readonly siliconTrackReference: $PropType['string'] | undefined;
+    readonly reviewStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewTimestamp'
+     */
+    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface SilenHotaruReview extends $ObjectTypeDefinition {
     strictProps: SilenHotaruReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenHotaruReview';
-    description: 'A governance review artifact cross-referencing Hotaru III-V substrate knowledge against the Iwakura/Fuigo indirect-transition silicon track (ADR-2605242500) for coherence and non-d';
+    description: 'Governance review record evaluating a design or knowledge artifact against ADR-2605265500 §2 constraints.';
     displayName: 'Silicon-Hotaru Review';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface SilenHotaruReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredStages: $ObjectMetadata.Link<SubstrateProcessStage, true>;
+      parentDesign: $ObjectMetadata.Link<CrystalGrowthDesign, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +218,45 @@ export interface SilenHotaruReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'ManufacturingProhibited'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      manufacturingProhibited: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverlapFindings'
+       *   display name: 'OntologyVerificationState'
        */
-      overlapFindings: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewCompletedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerCount'
+       *   display name: 'ReviewDigest'
        */
-      reviewerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      reviewDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewScope'
+       *   display name: 'ReviewerActorDid'
        */
-      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewerActorDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiliconTrackReference'
+       *   display name: 'ReviewStatus'
        */
-      siliconTrackReference: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewTimestamp'
+       */
+      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
