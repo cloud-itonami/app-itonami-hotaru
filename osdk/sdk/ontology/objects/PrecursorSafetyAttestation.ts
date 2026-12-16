@@ -18,21 +18,22 @@ import type {
 export namespace PrecursorSafetyAttestation {
   export type PropertyKeys =
     | 'attestationExpiry'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardClass'
-    | 'isAttestationCurrent'
-    | 'ppeRequirementLevel'
-    | 'precursorName'
-    | 'storageTemperatureCelsius'
+    | 'hazardLevel'
+    | 'lastRenewal'
+    | 'ontologyVerificationState'
+    | 'precursorType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stage: $SingleLinkAccessor<SubstrateProcessStage>;
+    readonly parentStage: SubstrateProcessStage.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +43,12 @@ export namespace PrecursorSafetyAttestation {
      *   display name: 'AttestationExpiry'
      */
     readonly attestationExpiry: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace PrecursorSafetyAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'HazardClass'
+     *   display name: 'HazardLevel'
      */
-    readonly hazardClass: $PropType['string'] | undefined;
+    readonly hazardLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAttestationCurrent'
+     *   display name: 'LastRenewal'
      */
-    readonly isAttestationCurrent: $PropType['boolean'] | undefined;
+    readonly lastRenewal: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PpeRequirementLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ppeRequirementLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrecursorName'
+     *   display name: 'PrecursorType'
      */
-    readonly precursorName: $PropType['string'] | undefined;
+    readonly precursorType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storageTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface PrecursorSafetyAttestation extends $ObjectTypeDefinition {
     strictProps: PrecursorSafetyAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PrecursorSafetyAttestation';
-    description: 'A safety attestation artifact for phosphorus and indium precursor handling, documenting hazard classification, PPE requirements, and storage conditions.';
+    description: 'Safety attestation record for In and P precursor handling during synthesis.';
     displayName: 'Precursor Safety Attestation';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface PrecursorSafetyAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stage: $ObjectMetadata.Link<SubstrateProcessStage, false>;
+      parentStage: $ObjectMetadata.Link<SubstrateProcessStage, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,6 +178,12 @@ export interface PrecursorSafetyAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestationExpiry'
        */
       attestationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface PrecursorSafetyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardClass'
+       *   display name: 'HazardLevel'
        */
-      hazardClass: $PropertyDef<'string', 'nullable', 'single'>;
+      hazardLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAttestationCurrent'
+       *   display name: 'LastRenewal'
        */
-      isAttestationCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastRenewal: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PpeRequirementLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      ppeRequirementLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrecursorName'
+       *   display name: 'PrecursorType'
        */
-      precursorName: $PropertyDef<'string', 'nullable', 'single'>;
+      precursorType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      storageTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

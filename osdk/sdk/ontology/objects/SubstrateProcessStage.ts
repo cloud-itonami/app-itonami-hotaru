@@ -4,7 +4,6 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CrystalGrowthDesign } from './CrystalGrowthDesign.js';
 import type { PrecursorSafetyAttestation } from './PrecursorSafetyAttestation.js';
 import type { ProcessKnowledgeRecord } from './ProcessKnowledgeRecord.js';
-import type { SilenHotaruReview } from './SilenHotaruReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,27 +19,41 @@ import type {
 
 export namespace SubstrateProcessStage {
   export type PropertyKeys =
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'governanceGate'
     | 'governanceStatus'
-    | 'isPublicationReady'
-    | 'lastReviewedAt'
-    | 'maturityLevel'
+    | 'isOperational'
+    | 'ontologyVerificationState'
+    | 'openMaturity'
+    | 'repositoryAnchorId'
     | 'stageName'
+    | 'stageOrder'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestations: PrecursorSafetyAttestation.ObjectSet;
-    readonly designs: CrystalGrowthDesign.ObjectSet;
-    readonly knowledgeRecords: ProcessKnowledgeRecord.ObjectSet;
-    readonly review: $SingleLinkAccessor<SilenHotaruReview>;
+    readonly childAttestations: $SingleLinkAccessor<PrecursorSafetyAttestation>;
+    readonly childDesigns: $SingleLinkAccessor<CrystalGrowthDesign>;
+    readonly childRecords: $SingleLinkAccessor<ProcessKnowledgeRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivationTimestamp'
+     */
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,39 +81,45 @@ export namespace SubstrateProcessStage {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceGate'
-     */
-    readonly governanceGate: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublicationReady'
+     *   display name: 'IsOperational'
      */
-    readonly isPublicationReady: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'OpenMaturity'
      */
-    readonly maturityLevel: $PropType['string'] | undefined;
+    readonly openMaturity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StageName'
      */
     readonly stageName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StageOrder'
+     */
+    readonly stageOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +162,7 @@ export interface SubstrateProcessStage extends $ObjectTypeDefinition {
     strictProps: SubstrateProcessStage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubstrateProcessStage';
-    description: 'A discrete stage in the InP substrate chain (synthesis, bulk-growth, wafering, surface-prep) with open-maturity classification and governance status.';
+    description: 'Node in the InP substrate chain representing a discrete fabrication or datafication stage.';
     displayName: 'Substrate Process Stage';
     icon: {
       type: 'blueprint';
@@ -152,21 +171,32 @@ export interface SubstrateProcessStage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<PrecursorSafetyAttestation, true>;
-      designs: $ObjectMetadata.Link<CrystalGrowthDesign, true>;
-      knowledgeRecords: $ObjectMetadata.Link<ProcessKnowledgeRecord, true>;
-      review: $ObjectMetadata.Link<SilenHotaruReview, false>;
+      childAttestations: $ObjectMetadata.Link<PrecursorSafetyAttestation, false>;
+      childDesigns: $ObjectMetadata.Link<CrystalGrowthDesign, false>;
+      childRecords: $ObjectMetadata.Link<ProcessKnowledgeRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivationTimestamp'
+       */
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,39 +224,45 @@ export interface SubstrateProcessStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceGate'
-       */
-      governanceGate: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublicationReady'
+       *   display name: 'IsOperational'
        */
-      isPublicationReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'OpenMaturity'
        */
-      maturityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      openMaturity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StageName'
        */
       stageName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StageOrder'
+       */
+      stageOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

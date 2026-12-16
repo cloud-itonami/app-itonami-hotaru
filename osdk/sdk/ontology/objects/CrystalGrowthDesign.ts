@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SubstrateProcessStage } from './SubstrateProcessStage.js';
+import type { SilenHotaruReview } from './SilenHotaruReview.js';
 import type { WaferSpecification } from './WaferSpecification.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,43 @@ import type {
 
 export namespace CrystalGrowthDesign {
   export type PropertyKeys =
+    | 'bouleDiameterMm'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dopantProfile'
+    | 'designTimestamp'
     | 'egressPermitted'
     | 'entityId'
+    | 'epiReady'
     | 'executionMode'
     | 'governanceStatus'
     | 'growthMethod'
-    | 'isSimulationValidated'
-    | 'targetDislocationDensity'
-    | 'thermalGradientKperCm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetDopantConcentration'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stage: $SingleLinkAccessor<SubstrateProcessStage>;
-    readonly waferSpecs: WaferSpecification.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly childReviews: $SingleLinkAccessor<SilenHotaruReview>;
+    readonly childSpecs: $SingleLinkAccessor<WaferSpecification>;
+    readonly parentStage: SubstrateProcessStage.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BouleDiameterMm'
+     */
+    readonly bouleDiameterMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +67,9 @@ export namespace CrystalGrowthDesign {
     /**
      *   property status: active
      *
-     *   display name: 'DopantProfile'
+     *   display name: 'DesignTimestamp'
      */
-    readonly dopantProfile: $PropType['string'] | undefined;
+    readonly designTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +82,12 @@ export namespace CrystalGrowthDesign {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpiReady'
+     */
+    readonly epiReady: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +109,21 @@ export namespace CrystalGrowthDesign {
     /**
      *   property status: active
      *
-     *   display name: 'IsSimulationValidated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSimulationValidated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetDislocationDensity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetDislocationDensity: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThermalGradientKperCm'
+     *   display name: 'TargetDopantConcentration'
      */
-    readonly thermalGradientKperCm: $PropType['double'] | undefined;
+    readonly targetDopantConcentration: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +166,7 @@ export interface CrystalGrowthDesign extends $ObjectTypeDefinition {
     strictProps: CrystalGrowthDesign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrystalGrowthDesign';
-    description: 'A design artifact for single-crystal InP boule growth via LEC, VGF, or VB methods, capturing thermal gradients, dopant profiles, and dislocation density targets.';
+    description: 'Design record for single-crystal boule growth (LEC / VGF / VB) of InP substrate material.';
     displayName: 'Crystal Growth Design';
     icon: {
       type: 'blueprint';
@@ -148,19 +175,34 @@ export interface CrystalGrowthDesign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stage: $ObjectMetadata.Link<SubstrateProcessStage, false>;
-      waferSpecs: $ObjectMetadata.Link<WaferSpecification, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      childReviews: $ObjectMetadata.Link<SilenHotaruReview, false>;
+      childSpecs: $ObjectMetadata.Link<WaferSpecification, false>;
+      parentStage: $ObjectMetadata.Link<SubstrateProcessStage, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BouleDiameterMm'
+       */
+      bouleDiameterMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +212,9 @@ export interface CrystalGrowthDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DopantProfile'
+       *   display name: 'DesignTimestamp'
        */
-      dopantProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      designTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +227,12 @@ export interface CrystalGrowthDesign extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpiReady'
+       */
+      epiReady: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +254,21 @@ export interface CrystalGrowthDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSimulationValidated'
+       *   display name: 'OntologyVerificationState'
        */
-      isSimulationValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetDislocationDensity'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetDislocationDensity: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThermalGradientKperCm'
+       *   display name: 'TargetDopantConcentration'
        */
-      thermalGradientKperCm: $PropertyDef<'double', 'nullable', 'single'>;
+      targetDopantConcentration: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

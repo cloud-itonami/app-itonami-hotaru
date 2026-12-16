@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveHotaruReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,41 +47,47 @@ export namespace approveHotaruReview {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    manufacturingProhibited: {
+      displayName: 'ManufacturingProhibited';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    overlapFindings: {
-      displayName: 'OverlapFindings';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewDigest: {
+      displayName: 'ReviewDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerActorDid: {
+      displayName: 'ReviewerActorDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewCompletedAt: {
-      displayName: 'ReviewCompletedAt';
+    reviewStatus: {
+      displayName: 'ReviewStatus';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: 'string';
+    };
+    reviewTimestamp: {
+      displayName: 'ReviewTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    reviewerCount: {
-      displayName: 'ReviewerCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    reviewScope: {
-      displayName: 'ReviewScope';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    siliconTrackReference: {
-      displayName: 'SiliconTrackReference';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace approveHotaruReview {
   };
 
   /**
-   * Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.
+   * Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace approveHotaruReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly manufacturingProhibited?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly overlapFindings: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewCompletedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewerCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly reviewDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewScope: ActionParam.PrimitiveType<'string'>;
+    readonly reviewerActorDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly siliconTrackReference: ActionParam.PrimitiveType<'string'>;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace approveHotaruReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.
+     * Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveHotaruReview.Params,
@@ -140,30 +156,32 @@ export namespace approveHotaruReview {
 }
 
 /**
- * Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.
+ * Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} overlapFindings
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewCompletedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [reviewerCount]
- * @param {ActionParam.PrimitiveType<"string">} reviewScope
- * @param {ActionParam.PrimitiveType<"string">} siliconTrackReference
+ * @param {ActionParam.PrimitiveType<"boolean">} [manufacturingProhibited]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewDigest]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerActorDid
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveHotaruReview extends ActionDefinition<approveHotaruReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveHotaruReview';
-    description: 'Sets isApproved to true and records the reviewCompletedAt timestamp, signifying governance sign-off for the review scope.';
+    description: 'Approve a governance review record, confirming compliance with ADR-2605265500 §2 constraints.';
     displayName: 'Approve Hotaru Review';
     modifiedEntities: {
       SilenHotaruReview: {

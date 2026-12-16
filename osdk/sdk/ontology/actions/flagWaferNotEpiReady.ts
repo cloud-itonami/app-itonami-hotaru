@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagWaferNotEpiReady {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    createdTimestamp: {
+      displayName: 'CreatedTimestamp';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     crystalOrientation: {
@@ -35,11 +47,11 @@ export namespace flagWaferNotEpiReady {
       nullable: false;
       type: 'string';
     };
-    epiReadyGrade: {
-      displayName: 'EpiReadyGrade';
+    epiReadySurface: {
+      displayName: 'EpiReadySurface';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'boolean';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,23 +65,23 @@ export namespace flagWaferNotEpiReady {
       nullable: false;
       type: 'string';
     };
-    isEpiReady: {
-      displayName: 'IsEpiReady';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lotQuantity: {
-      displayName: 'LotQuantity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    surfaceFinishRaNm: {
-      displayName: 'SurfaceFinishRaNm';
+    specificationDigest: {
+      displayName: 'SpecificationDigest';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -87,15 +99,19 @@ export namespace flagWaferNotEpiReady {
       displayName: 'WaferDiameterMm';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
   };
 
   /**
-   * Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.
+   * Mark a wafer specification as not meeting epi-ready surface criteria.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly crystalOrientation: ActionParam.PrimitiveType<'string'>;
 
@@ -103,29 +119,29 @@ export namespace flagWaferNotEpiReady {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly epiReadyGrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly epiReadySurface: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEpiReady?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotQuantity?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surfaceFinishRaNm: ActionParam.PrimitiveType<'double'>;
+    readonly specificationDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly waferDiameterMm: ActionParam.PrimitiveType<'integer'>;
+    readonly waferDiameterMm: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.
+     * Mark a wafer specification as not meeting epi-ready surface criteria.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagWaferNotEpiReady.Params,
@@ -140,30 +156,32 @@ export namespace flagWaferNotEpiReady {
 }
 
 /**
- * Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.
+ * Mark a wafer specification as not meeting epi-ready surface criteria.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} crystalOrientation
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [epiReadyGrade]
+ * @param {ActionParam.PrimitiveType<"boolean">} epiReadySurface
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEpiReady]
- * @param {ActionParam.PrimitiveType<"integer">} [lotQuantity]
- * @param {ActionParam.PrimitiveType<"double">} surfaceFinishRaNm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [specificationDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} waferDiameterMm
+ * @param {ActionParam.PrimitiveType<"double">} waferDiameterMm
  */
 export interface flagWaferNotEpiReady extends ActionDefinition<flagWaferNotEpiReady.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagWaferNotEpiReady';
-    description: 'Sets isEpiReady to false and records a surface finish deviation, triggering re-inspection workflow through the commons_readiness state machine.';
+    description: 'Mark a wafer specification as not meeting epi-ready surface criteria.';
     displayName: 'Flag Wafer Not Epi-Ready';
     modifiedEntities: {
       WaferSpecification: {

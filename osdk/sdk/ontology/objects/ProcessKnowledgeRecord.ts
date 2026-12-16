@@ -17,31 +17,33 @@ import type {
 
 export namespace ProcessKnowledgeRecord {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPeerReviewed'
-    | 'knowledgeCategory'
-    | 'processParameters'
-    | 'publicationStatus'
-    | 'recordedAt'
+    | 'isPublic'
+    | 'knowledgeDigest'
+    | 'ontologyVerificationState'
+    | 'openMaturity'
+    | 'processStage'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stage: $SingleLinkAccessor<SubstrateProcessStage>;
+    readonly parentStage: SubstrateProcessStage.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +77,45 @@ export namespace ProcessKnowledgeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsPeerReviewed'
+     *   display name: 'IsPublic'
      */
-    readonly isPeerReviewed: $PropType['boolean'] | undefined;
+    readonly isPublic: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KnowledgeCategory'
+     *   display name: 'KnowledgeDigest'
      */
-    readonly knowledgeCategory: $PropType['string'] | undefined;
+    readonly knowledgeDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessParameters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processParameters: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationStatus'
+     *   display name: 'OpenMaturity'
      */
-    readonly publicationStatus: $PropType['string'] | undefined;
+    readonly openMaturity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'ProcessStage'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly processStage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface ProcessKnowledgeRecord extends $ObjectTypeDefinition {
     strictProps: ProcessKnowledgeRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcessKnowledgeRecord';
-    description: 'A knowledge artifact capturing process parameters, observations, and lessons learned from substrate processing stages, intended for open commons publication.';
+    description: 'Open-published process knowledge artifact covering synthesis, growth, wafering, or surface-prep stages.';
     displayName: 'Process Knowledge Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface ProcessKnowledgeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stage: $ObjectMetadata.Link<SubstrateProcessStage, false>;
+      parentStage: $ObjectMetadata.Link<SubstrateProcessStage, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface ProcessKnowledgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +218,45 @@ export interface ProcessKnowledgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPeerReviewed'
+       *   display name: 'IsPublic'
        */
-      isPeerReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KnowledgeCategory'
+       *   display name: 'KnowledgeDigest'
        */
-      knowledgeCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      knowledgeDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessParameters'
+       *   display name: 'OntologyVerificationState'
        */
-      processParameters: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationStatus'
+       *   display name: 'OpenMaturity'
        */
-      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      openMaturity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'ProcessStage'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      processStage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
